@@ -13,13 +13,12 @@ name: release
 # There is no deploy step after the GHCR push: the Hetzner fleet was decommissioned
 # 2026-09-24, so this workflow's only release output is the GHCR image.
 #
-# PARKED 2026-07-19: Basalt Relay is intentionally OFFLINE after a
-# federation-crashing bug. The GHCR push is gated behind repo variable
-# BASALT_AUTODEPLOY and only runs when it is set to "true". Leave it unset/false
-# until the fixes pass Mackaye's code review, then set the variable to re-enable
-# image publishing. Build + check + image build still run every merge. Tag-gating
-# alone is not enough -- a routine v* tag must not republish basalt while the
-# kill-switch is unset.
+# Autodeploy gate: the GHCR push runs only on a pushed v* tag AND only when repo
+# variable BASALT_AUTODEPLOY is "true". It is "true" (set 2026-07-26, with v0.1.1),
+# so a v* tag publishes the image. It was parked on 2026-07-19 after a
+# federation-crashing bug; unset it or set it to anything else to park again.
+# Build + check + image build run on every merge either way. Tag-gating alone is
+# not a kill-switch: the variable is.
 
 on:
   push:
@@ -69,7 +68,7 @@ jobs:
             echo "BASALT_AUTODEPLOY=true: GHCR push will run."
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Basalt autodeploy PARKED (BASALT_AUTODEPLOY unset/false); skipping GHCR push. World stays offline until Mackaye CR."
+            echo "::notice::Basalt autodeploy parked (BASALT_AUTODEPLOY is not true); skipping GHCR push."
           fi
 
       - name: Log in to GHCR (tag + autodeploy gate)

@@ -4,8 +4,8 @@
 written primarily in NASM assembly. A tiny C shim adapts the libwebsockets ABI.
 Assembly owns game rules, state transitions, protocol framing, and world content.
 
-The fleet host is retired. GHCR image: `ghcr.io/skyphusion-labs/hollow-grid-asm` (push gated by
-`BASALT_AUTODEPLOY` / version tag until re-enable).
+The fleet host is retired. GHCR image: `ghcr.io/skyphusion-labs/hollow-grid-asm` (pushed on a `v*` tag
+only while repo variable `BASALT_AUTODEPLOY` is `true`; it has been `true` since 2026-07-26).
 
 ## Cloudflare
 
